@@ -2,6 +2,7 @@
 To mount a Linux Unified Key Setup (LUKS) Disk Encrypted volume you can use luksdemount.
 
 There is support for the following back-ends:
+
 * Dokan library
 * fuse
 * OSXFuse
@@ -10,6 +11,7 @@ To build luksdemount see [Building](https://github.com/libyal/libluksde/wiki/Bui
 
 # Mounting
 To mount a LUKSDE volume you can either:
+
 * mount it directly from a device file;
 * mount it directly our of a RAW storage media image at a certain offset.
 
@@ -48,6 +50,7 @@ mount -o loop,ro /mnt/luksdevolume/luksde1 /mnt/ntfs_file_system
 
 ## Obtaining the volume offset
 There are several ways to obtain the volume offset.
+
 * Linux fdisk
 * mmls of the [SleuthKit](http://www.sleuthkit.org)
 
@@ -118,12 +121,14 @@ Building:
 ```
 
 On Mac OS X:
+
 * make sure that you only have OSXFuse installed and not another variant, like MacFuse, besides it.
 * try adding the C pre processor flags that set the fuse API version, e.g.
 
 ```
 CPPFLAGS=-DFUSE_USE_VERSION=26 ./configure
 ```
+
 * if all else fails; file a support issue and attach config.log
 
 On Ubuntu:
