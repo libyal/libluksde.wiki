@@ -10,42 +10,48 @@ There is support for the following back-ends:
 To build luksdemount see [Building](https://github.com/libyal/libluksde/wiki/Building).
 
 # Mounting
-To mount a LUKSDE volume you can either:
+To mount a LUKS volume you can either:
 
 * mount it directly from a device file;
 * mount it directly our of a RAW storage media image at a certain offset.
 
 To mount directly from a device file:
 ```
-luksdemount -p password /dev/sda2 /mnt/luksdevolume/
+luksdemount -p password /dev/sda2 /mnt/fuse
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-luksdemount -p password -o 524288 image.raw /mnt/luksdevolume/
+luksdemount -p password -o 524288 image.raw /mnt/fuse
 ```
 
 Note that luksdemount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-luksdemount -p password -o $(( 1024 * 512 )) image.raw /mnt/luksdevolume/
+luksdemount -p password -o $(( 1024 * 512 )) image.raw /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW volume data contained in the LUKS volume.
 ```
-/mnt/luksdevolume/luksde1
+/mnt/fuse/luksde1
 ```
 
 If you get the error:
 ```
-No sub system to mount LUKS volume.
+No sub system to mount LUKSDE.
 ```
 
 That means fuse was not detected when building the luksdetools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-You can now mount the device file as a loopback device:
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
 ```
-mount -o loop,ro /mnt/luksdevolume/luksde1 /mnt/ntfs_file_system
+mount -o loop,ro /mnt/fuse/luksde1 /mnt/file_system
+```
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/luksde1
 ```
 
 ## Obtaining the volume offset
@@ -65,8 +71,8 @@ Or directly on a partitioned RAW storage media image file:
 fdisk -l image.raw
 ```
 
-## Why is /mnt/luksdevolume/ not accessible as root
-By default fuse prevents root access to the mount point when a LUKSDE volume is mounted.
+## Why is /mnt/fuse not accessible as root
+By default fuse prevents root access to the mount point when a LUKS volume is mounted.
 To enable this functionality first check the fuse documentation.
 
 Make sure the fuse configuration file:
@@ -81,11 +87,11 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the luksdemount -X option:
 ```
-luksdemount -X allow_root -p password image.raw /mnt/luksdevolume/
+luksdemount -X allow_root -p password image.raw /mnt/fuse
 ```
 
 ## Windows
-To mount a LUKSDE volume on Windows:
+To mount a LUKS volume on Windows:
 ```
 luksdemount -p password -o 524288 image.raw x:
 ```
@@ -98,14 +104,14 @@ X:\LUKSDE1
 ```
 
 # Unmounting
-You can unmount /mnt/luksdevolume/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/luksdevolume/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/luksdevolume/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows

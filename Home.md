@@ -9,22 +9,22 @@ Project information:
 Supported encryption methods:
 
 
-* AES (AES-CBC)
+* AES (AES-CBC, AES-ECB, AES-XTS)
+* ARC4 (ARC4-CBC, ARC4-ECB)
+* Serpent (Serpent-CBC, Serpent-ECB)
 
 Unsupported encryption methods:
 
 
-* AES (AES-ECB)
-* AES (AES-XTS)
 * anubis
 * cast5
 * cast6
-* serpent
 * twofish
 
 Supported initialization vector modes:
 
 
+* benbi
 * ESSIV (SHA1, SHA256)
 * null
 * plain, plain64
@@ -32,18 +32,18 @@ Supported initialization vector modes:
 Unsupported initialization vector modes:
 
 
-* benbi
 * lmk
 * plumb
 
-Supported hashing methods:
+Supported password hashing methods:
 
 
 * SHA1
 * SHA224
 * SHA256
+* SHA512
 
-Unsupported hashing methods:
+Unsupported password hashing methods:
 
 
 * RIPEMD160
