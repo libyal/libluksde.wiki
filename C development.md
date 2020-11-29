@@ -6,7 +6,7 @@ Most of the API functions return 1 if successful or -1 on error.
 
 The close function is an exception since it returns 0 if successful or -1 on error.
 
-More details about the return values for each API function can be found in [libluksde.h](https://github.com/libyal/libluksde/blob/master/include/libluksde.h.in)
+More details about the return values for each API function can be found in [libluksde.h](https://github.com/libyal/libluksde/blob/main/include/libluksde.h.in)
 
 # Examples
 

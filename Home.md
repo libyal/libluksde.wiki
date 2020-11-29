@@ -2,27 +2,32 @@ libluksde is a library to access LUKS Disk Encryption encrypted volumes.
 
 Project information:
 
-
 * Status: experimental
 * Licence: LGPLv3+
 
+Read-only supported LUKS formats:
+
+* version 1
+
+Unsupported LUKS formats:
+
+* version 2
+
 Supported encryption methods:
 
-
 * AES (AES-CBC, AES-ECB, AES-XTS)
-* ARC4 (ARC4-CBC, ARC4-ECB)
+* ARC4 (ARC4-ECB)
 * Serpent (Serpent-CBC, Serpent-ECB)
 
 Unsupported encryption methods:
 
-
 * anubis
+* ARC4-CBC
 * cast5
 * cast6
 * twofish
 
 Supported initialization vector modes:
-
 
 * benbi
 * ESSIV (SHA1, SHA256)
@@ -31,12 +36,10 @@ Supported initialization vector modes:
 
 Unsupported initialization vector modes:
 
-
 * lmk
 * plumb
 
 Supported password hashing methods:
-
 
 * SHA1
 * SHA224
@@ -45,16 +48,13 @@ Supported password hashing methods:
 
 Unsupported password hashing methods:
 
-
 * RIPEMD160
 
 Work in progress:
 
-
 * Thread-safety in volume API functions
 
 Planned:
-
 
 * Dokan library support
 
