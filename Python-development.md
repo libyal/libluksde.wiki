@@ -25,18 +25,22 @@ Since pyluksde is a wrapper around libluksde it does not have a separate version
 
 # Open volume
 
+## Open a volume by path
+
 ```
 luksde_volume = pyluksde.volume()
 
 luksde_volume.set_password("password")
 luksde_volume.open("image.raw")
 
+...
+
 luksde_volume.close()
 ```
 
-The explicit call to luksde_volume.close() is not required.
+The explicit call to luksde_volume.close() is not required. Close only must be called once all operations on the volume have been completed.
 
-# Open volume using a file-like object
+## Open a volume using a file-like object
 
 ```
 file_object = open("image.raw", "rb")
@@ -46,10 +50,12 @@ luksde_volume = pyluksde.volume()
 luksde_volume.set_password("password")
 luksde_volume.open_file_object(file_object)
 
+...
+
 luksde_volume.close()
 ```
 
-The explicit call to luksde_volume.close() is not required.
+The explicit call to luksde_volume.close() is not required. Close only must be called once all operations on the volume have been completed and will not close the file-like object itself.
 
 # Also see
 
