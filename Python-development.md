@@ -29,8 +29,8 @@ Since pyluksde is a wrapper around libluksde it does not have a separate version
 
 ```
 luksde_volume = pyluksde.volume()
-
 luksde_volume.set_password("password")
+
 luksde_volume.open("image.raw")
 
 ...
@@ -46,8 +46,8 @@ The explicit call to luksde_volume.close() is not required. Close only must be c
 file_object = open("image.raw", "rb")
 
 luksde_volume = pyluksde.volume()
-
 luksde_volume.set_password("password")
+
 luksde_volume.open_file_object(file_object)
 
 ...
