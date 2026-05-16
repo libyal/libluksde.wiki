@@ -1,9 +1,9 @@
-libluksde is a library to access LUKS Disk Encryption encrypted volumes.
+libluksde is a library to access the Linux Unified Key Setup (LUKS) Disk Encryption format.
 
 Project information:
 
 * Status: experimental
-* Licence: LGPLv3+
+* Licence: LGPL-3.0-or-later
 
 Read-only supported LUKS formats:
 
@@ -17,6 +17,7 @@ Supported encryption methods:
 
 * AES (AES-CBC, AES-ECB, AES-XTS)
 * ARC4 (ARC4-ECB)
+* Blowfish (Blowfish-CBC, Blowfish-ECB)
 * Serpent (Serpent-CBC, Serpent-ECB)
 
 Unsupported encryption methods:
